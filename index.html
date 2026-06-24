@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mitu Rani Mondoll</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:   #0D3B38;
+      --ivory:  #F7F3EC;
+      --gold:   #C9A84C;
+      --rose:   #D4917A;
+      --sage:   #A8C5BC;
+      --teal-mid: #1A5C56;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--teal);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── HERO ─────────────────────────────────────── */
+    .hero {
+      background: var(--teal);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--gold), var(--rose), var(--sage));
+    }
+
+    /* Decorative large M */
+    .hero-monogram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .monogram-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(220px, 28vw, 380px);
+      font-weight: 900;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--gold);
+      line-height: 1;
+      user-select: none;
+      opacity: 0.18;
+      position: absolute;
+    }
+
+    .monogram-circle {
+      width: clamp(180px, 22vw, 300px);
+      height: clamp(180px, 22vw, 300px);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal-mid), var(--teal));
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 60px rgba(201,168,76,0.15);
+    }
+
+    .monogram-inner {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(80px, 10vw, 130px);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    /* Hero text panel */
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(40px, 8vw, 100px) clamp(32px, 6vw, 80px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .hero-name span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-age {
+      font-size: 14px;
+      color: var(--sage);
+      font-weight: 300;
+      margin-bottom: 32px;
+      letter-spacing: 1px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(14px, 1.8vw, 17px);
+      color: rgba(247,243,236,0.65);
+      line-height: 1.8;
+      max-width: 380px;
+      margin-bottom: 48px;
+      font-weight: 300;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 40px;
+      padding: 10px 22px;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 500;
+      width: fit-content;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    /* ── MAIN CONTENT ─────────────────────────────── */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: clamp(60px, 8vw, 100px) 24px;
+    }
+
+    .section { margin-bottom: 80px; }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--teal) 0%, transparent 100%);
+      opacity: 0.2;
+    }
+
+    /* ── EDUCATION ────────────────────────────────── */
+    .edu-timeline { display: flex; flex-direction: column; gap: 0; }
+
+    .edu-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 0 28px;
+      position: relative;
+    }
+
+    .edu-item:not(:last-child) .edu-line {
+      position: absolute;
+      left: 40px;
+      top: 52px;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--teal) 0%, transparent 100%);
+      opacity: 0.12;
+    }
+
+    .edu-dot-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 18px;
+    }
+
+    .edu-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(201,168,76,0.15);
+    }
+
+    .edu-body {
+      padding: 12px 0 48px;
+    }
+
+    .edu-level {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .edu-institution {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .edu-result {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal);
+      color: var(--ivory);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 4px;
+    }
+
+    .edu-result .score {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* ── CURRENT STUDY ────────────────────────────── */
+    .current-study {
+      background: var(--teal);
+      border-radius: 12px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .current-study h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px, 2.5vw, 26px);
+      color: var(--ivory);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .current-study p {
+      color: var(--sage);
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    .semester-badge {
+      background: var(--gold);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 6px;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .semester-badge .sem-num {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    /* ── SKILLS ───────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      border: 1px solid rgba(13,59,56,0.12);
+      border-radius: 10px;
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(13,59,56,0.1);
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+    }
+
+    .skill-card:nth-child(1)::before { background: var(--gold); }
+    .skill-card:nth-child(2)::before { background: var(--rose); }
+    .skill-card:nth-child(3)::before { background: var(--sage); }
+
+    .skill-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .skill-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .skill-desc {
+      font-size: 13px;
+      color: rgba(13,59,56,0.55);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ── EXPERIENCE ───────────────────────────────── */
+    .experience-block {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding: 40px;
+      border: 1px dashed rgba(13,59,56,0.2);
+      border-radius: 12px;
+    }
+
+    .exp-icon {
+      font-size: 48px;
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+
+    .exp-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .exp-text p {
+      font-size: 14px;
+      color: rgba(13,59,56,0.55);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ── FOOTER ───────────────────────────────────── */
+    footer {
+      background: var(--teal);
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    footer p {
+      font-size: 13px;
+      color: rgba(168,197,188,0.5);
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    footer strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────── */
+    @media (max-width: 700px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-monogram {
+        height: 240px;
+      }
+
+      .monogram-circle {
+        width: 140px; height: 140px;
+      }
+
+      .monogram-inner { font-size: 70px; }
+
+      .current-study {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .semester-badge { width: fit-content; margin: 0 auto; }
+
+      .experience-block {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-badge::before { animation: none; }
+      .skill-card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-monogram">
+      <div class="monogram-letter" aria-hidden="true">M</div>
+      <div class="monogram-circle">
+        <span class="monogram-inner">M</span>
+      </div>
+    </div>
+
+    <div class="hero-text">
+      <p class="hero-eyebrow">Personal Portfolio</p>
+      <h1 class="hero-name">Mitu Rani <span>Mondoll</span></h1>
+      <p class="hero-age">19 years old &nbsp;·&nbsp; Bangladesh</p>
+      <p class="hero-tagline">
+        A dedicated BBA student driven by efficiency, consistency, and a willingness to grow. Building a future in business — one semester at a time.
+      </p>
+      <div class="hero-badge">Currently Pursuing BBA — 2nd Semester</div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- EDUCATION -->
+    <section class="section" aria-labelledby="edu-heading">
+      <p class="section-label" id="edu-heading">Education</p>
+
+      <div class="edu-timeline">
+
+        <!-- SSC -->
+        <div class="edu-item">
+          <div class="edu-dot-col">
+            <div class="edu-dot"></div>
+            <div class="edu-line"></div>
+          </div>
+          <div class="edu-body">
+            <p class="edu-level">SSC</p>
+            <h2 class="edu-institution">Anondolook High School</h2>
+            <div class="edu-result">
+              Secondary School Certificate &nbsp;·&nbsp;
+              <span class="score">4.44</span> / 5.00
+            </div>
+          </div>
+        </div>
+
+        <!-- HSC -->
+        <div class="edu-item">
+          <div class="edu-dot-col">
+            <div class="edu-dot"></div>
+          </div>
+          <div class="edu-body">
+            <p class="edu-level">HSC</p>
+            <h2 class="edu-institution">Begum Badrunnessa Govt. Girls College</h2>
+            <div class="edu-result">
+              Higher Secondary Certificate &nbsp;·&nbsp;
+              <span class="score">5.00</span> / 5.00 &nbsp;✦
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Current -->
+      <div class="current-study" style="margin-top: 12px;">
+        <div>
+          <h3>Green University of Bangladesh</h3>
+          <p>Bachelor of Business Administration (BBA) — Ongoing</p>
+        </div>
+        <div class="semester-badge">
+          <span class="sem-num">2nd</span>
+          Semester
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" aria-labelledby="skills-heading">
+      <p class="section-label" id="skills-heading">Skills</p>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <span class="skill-icon">⚡</span>
+          <p class="skill-name">Efficiency</p>
+          <p class="skill-desc">Committed to completing tasks with precision and minimal waste of time, delivering consistent results under academic and personal pressures.</p>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-icon">🌿</span>
+          <p class="skill-name">Adaptability</p>
+          <p class="skill-desc">Quick to adjust to new environments and challenges — from switching institutions to navigating university life with confidence.</p>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-icon">🎯</span>
+          <p class="skill-name">Consistency</p>
+          <p class="skill-desc">A track record of sustained performance, reflected in strong academic results and steady personal growth across every stage of education.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" aria-labelledby="exp-heading">
+      <p class="section-label" id="exp-heading">Work Experience</p>
+
+      <div class="experience-block">
+        <div class="exp-icon" aria-hidden="true">🌱</div>
+        <div class="exp-text">
+          <h3>Open to Opportunities</h3>
+          <p>
+            No formal work experience yet — and that's the beginning of a story, not its limitation. With a perfect HSC score and strong foundational skills, Mitu is eager to bring fresh energy and academic dedication to her first professional opportunity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>Mitu Rani Mondoll</strong> &nbsp;·&nbsp; BBA Student · Green University of Bangladesh</p>
+  </footer>
+
+</body>
+</html>
